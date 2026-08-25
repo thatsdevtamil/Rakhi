@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A special, emotional, and interactive Raksha Bandhan surprise created with love for the best sister ever."
+    />
+    <title>Happy Raksha Bandhan, Sis! ❤️</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Ambient Particle Canvas -->
+    <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+    <!-- Confetti Canvas -->
+    <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+    <!-- Audio Player Controller -->
+    <div class="audio-control-wrapper">
+      <button
+        id="music-toggle"
+        class="music-btn"
+        aria-label="Toggle background music"
+        title="Toggle background music"
+      >
+        <span class="music-icon" id="music-icon">🎵</span>
+        <span class="music-waves" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+      </button>
+      <audio id="bg-music" loop preload="metadata">
+        <source src="assets/audio/raksha-bandhan.mp3" type="audio/mpeg" />
+      </audio>
+    </div>
+
+    <!-- HERO / OPENING SCREEN -->
+    <section id="hero" class="hero-section">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="sparkle">✨</span> A Special Celebration
+          <span class="sparkle">✨</span>
+        </div>
+
+        <h1 class="hero-title">
+          Happy Raksha Bandhan,
+          <span class="sister-name-text highlight-rose">Sis</span>!
+          <span class="hero-heart">❤️</span>
+        </h1>
+
+        <p class="hero-subtitle">A little surprise, made just for you...</p>
+
+        <!-- Animated CSS/SVG Rakhi Illustration -->
+        <div
+          class="hero-rakhi-wrapper"
+          aria-label="Animated Rakhi illustration"
+        >
+          <div class="rakhi-thread left-thread"></div>
+          <div class="rakhi-mandala">
+            <div class="rakhi-petal-outer"></div>
+            <div class="rakhi-petal-inner"></div>
+            <div class="rakhi-center">
+              <span class="rakhi-gem">✨</span>
+            </div>
+          </div>
+          <div class="rakhi-thread right-thread"></div>
+        </div>
+
+        <!-- Hero CTA Button -->
+        <button id="open-surprise-btn" class="cta-button primary-cta">
+          <span class="btn-text">Open Your Surprise</span>
+          <span class="btn-icon">🎁</span>
+        </button>
+
+        <p class="hero-footer-text">
+          Made with ❤️ by <span class="brother-name-text">your brother</span>
+        </p>
+      </div>
+
+      <div class="scroll-indicator" id="scroll-indicator" aria-hidden="true">
+        <span class="scroll-arrow">↓</span>
+      </div>
+    </section>
+
+    <!-- MAIN WEBSITE CONTENT (UNLOCKED AFTER HERO) -->
+    <main id="main-content" class="main-container hidden-content">
+      <!-- SECTION 2: SISTER INTRODUCTION -->
+      <section id="introduction" class="content-section intro-section">
+        <div class="section-container">
+          <div class="section-header">
+            <span class="sub-heading">Special Dedication</span>
+            <h2 class="section-title">
+              For the Best Sister Ever <span class="heart-pulse">💕</span>
+            </h2>
+          </div>
+
+          <div class="intro-grid">
+            <div class="intro-card-image-wrapper">
+              <div class="decorative-border"></div>
+              <div class="image-container">
+                <img
+                  src="assets/images/sister.jpeg"
+                  alt="Best Sister Ever"
+                  id="sister-img"
+                  class="featured-img"
+                  loading="lazy"
+                />
+              </div>
+              <div class="image-badge">Forever Loved 🌸</div>
+            </div>
+
+            <div class="intro-card-text-wrapper">
+              <div class="quote-mark">“</div>
+              <p class="intro-text-body" id="intro-editable-text">
+                Life wouldn't be the same without you. You're not just my
+                sister, you're one of the most special people in my life.
+              </p>
+              <div class="signature-line">
+                <span class="line-decor"></span>
+                <span class="sister-tag"
+                  >To: <strong class="sister-name-text">Sister</strong></span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: MEMORY GALLERY -->
+      <section id="gallery" class="content-section gallery-section">
+        <div class="section-container">
+          <div class="section-header">
+            <span class="sub-heading">Captured Moments</span>
+            <h2 class="section-title">
+              Our Favorite Memories <span class="title-icon">📸</span>
+            </h2>
+            <p class="section-desc">
+              Click any picture to relive the moment in full view
+            </p>
+          </div>
+
+          <div class="gallery-grid" id="gallery-grid">
+            <!-- Gallery Item 1 -->
+            <div
+              class="gallery-card"
+              data-index="0"
+              tabindex="0"
+              role="button"
+              aria-label="View That crazy day image"
+            >
+              <div class="gallery-image-box">
+                <img
+                  src="assets/images/memory1.jpg"
+                  alt="That crazy day"
+                  class="gallery-img"
+                  loading="lazy"
+                />
+                <div class="gallery-overlay">
+                  <span class="zoom-icon">🔍</span>
+                </div>
+              </div>
+              <div class="gallery-caption">That crazy day 😂</div>
+            </div>
+
+            <!-- Gallery Item 2 -->
+            <div
+              class="gallery-card"
+              data-index="1"
+              tabindex="0"
+              role="button"
+              aria-label="View Best memories image"
+            >
+              <div class="gallery-image-box">
+                <img
+                  src="assets/images/memory2.jpg"
+                  alt="Best memories"
+                  class="gallery-img"
+                  loading="lazy"
+                />
+                <div class="gallery-overlay">
+                  <span class="zoom-icon">🔍</span>
+                </div>
+              </div>
+              <div class="gallery-caption">Best memories ❤️</div>
+            </div>
+
+            <!-- Gallery Item 3 -->
+            <div
+              class="gallery-card"
+              data-index="2"
+              tabindex="0"
+              role="button"
+              aria-label="View Always smiling image"
+            >
+              <div class="gallery-image-box">
+                <img
+                  src="assets/images/memory3.jpg"
+                  alt="Always smiling"
+                  class="gallery-img"
+                  loading="lazy"
+                />
+                <div class="gallery-overlay">
+                  <span class="zoom-icon">🔍</span>
+                </div>
+              </div>
+              <div class="gallery-caption">Always smiling ✨</div>
+            </div>
+
+            <!-- Gallery Item 4 -->
+            <div
+              class="gallery-card"
+              data-index="3"
+              tabindex="0"
+              role="button"
+              aria-label="View Our unforgettable moment image"
+            >
+              <div class="gallery-image-box">
+                <img
+                  src="assets/images/memory4.jpg"
+                  alt="Our unforgettable moment"
+                  class="gallery-img"
+                  loading="lazy"
+                />
+                <div class="gallery-overlay">
+                  <span class="zoom-icon">🔍</span>
+                </div>
+              </div>
+              <div class="gallery-caption">Our unforgettable moment 🌸</div>
+            </div>
+
+            <!-- Gallery Item 5 -->
+            <div
+              class="gallery-card"
+              data-index="4"
+              tabindex="0"
+              role="button"
+              aria-label="View Sibling chaos image"
+            >
+              <div class="gallery-image-box">
+                <img
+                  src="assets/images/memory5.jpg"
+                  alt="Sibling chaos"
+                  class="gallery-img"
+                  loading="lazy"
+                />
+                <div class="gallery-overlay">
+                  <span class="zoom-icon">🔍</span>
+                </div>
+              </div>
+              <div class="gallery-caption">Sibling chaos 😎</div>
+            </div>
+
+            <!-- Gallery Item 6 hhh-->
+            <div
+              class="gallery-card"
+              data-index="5"
+              tabindex="0"
+              role="button"
+              aria-label="View Forever memories image"
+            >
+              <div class="gallery-image-box">
+                <img
+                  src="assets/images/memory6.jpg"
+                  alt="Forever memories"
+                  class="gallery-img"
+                  loading="lazy"
+                />
+                <div class="gallery-overlay">
+                  <span class="zoom-icon">🔍</span>
+                </div>
+              </div>
+              <div class="gallery-caption">Forever memories 💖</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: OUR BOND SECTION -->
+      <section id="bond" class="content-section bond-section">
+        <div class="section-container">
+          <div class="section-header">
+            <span class="sub-heading">The Sibling Journey</span>
+            <h2 class="section-title">
+              Our Unbreakable Bond <span class="title-icon">📜</span>
+            </h2>
+          </div>
+
+          <div class="timeline-wrapper">
+            <div class="timeline-line"></div>
+
+            <!-- Timeline Item 1 -->
+            <div class="timeline-card reveal-on-scroll">
+              <div class="timeline-icon">👶</div>
+              <div class="timeline-content">
+                <span class="timeline-step">Step 01</span>
+                <h3 class="timeline-heading">First Memories</h3>
+                <p class="timeline-text">
+                  Where it all began. The tiny footsteps, shared toys, and
+                  childhood innocence that created our foundation.
+                </p>
+              </div>
+            </div>
+
+            <!-- Timeline Item 2 -->
+            <div class="timeline-card reveal-on-scroll">
+              <div class="timeline-icon">👫</div>
+              <div class="timeline-content">
+                <span class="timeline-step">Step 02</span>
+                <h3 class="timeline-heading">Growing Up Together</h3>
+                <p class="timeline-text">
+                  School days, shared secrets, late night whispers, and learning
+                  to navigate the world hand in hand.
+                </p>
+              </div>
+            </div>
+
+            <!-- Timeline Item 3 -->
+            <div class="timeline-card reveal-on-scroll">
+              <div class="timeline-icon">😂</div>
+              <div class="timeline-content">
+                <span class="timeline-step">Step 03</span>
+                <h3 class="timeline-heading">Fighting Over Everything</h3>
+                <p class="timeline-text">
+                  Battles for the TV remote, stealing each other's snacks, and
+                  silly arguments that ended in laughter minutes later!
+                </p>
+              </div>
+            </div>
+
+            <!-- Timeline Item 4 -->
+            <div class="timeline-card reveal-on-scroll">
+              <div class="timeline-icon">🛡️</div>
+              <div class="timeline-content">
+                <span class="timeline-step">Step 04</span>
+                <h3 class="timeline-heading">
+                  Always Having Each Other's Back
+                </h3>
+                <p class="timeline-text">
+                  Through ups and downs, achievements and setbacks, knowing we
+                  always have an unshakable supporter.
+                </p>
+              </div>
+            </div>
+
+            <!-- Timeline Item 5 -->
+            <div class="timeline-card reveal-on-scroll">
+              <div class="timeline-icon">❤️</div>
+              <div class="timeline-content">
+                <span class="timeline-step">Step 05</span>
+                <h3 class="timeline-heading">Forever Brother & Sister</h3>
+                <p class="timeline-text">
+                  Distance or time will never change this. A lifelong friendship
+                  sealed with love and trust.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: PERSONAL LETTER SECTION -->
+      <section id="letter" class="content-section letter-section">
+        <div class="section-container">
+          <div class="letter-envelope-wrapper">
+            <div class="letter-card">
+              <div class="letter-stamp">
+                <span class="stamp-icon">✉️</span>
+                <span class="stamp-text">Rakhi 2026</span>
+              </div>
+
+              <div class="letter-header">
+                <h2 class="letter-title">
+                  A Letter For You <span class="title-icon">💌</span>
+                </h2>
+                <div class="letter-divider"></div>
+              </div>
+
+              <div class="letter-body-wrapper">
+                <div class="letter-content handwritten" id="letter-content-box">
+                  <!-- Populated dynamically from script.js config -->
+                </div>
+              </div>
+
+              <div class="letter-footer">
+                <button
+                  id="read-more-btn"
+                  class="secondary-btn read-more-toggle hidden"
+                >
+                  Read More <span class="arrow">↓</span>
+                </button>
+                <div class="signature">
+                  With endless love,<br />
+                  <strong class="brother-name-text handwritten-sig"
+                    >Your Brother</strong
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6: INTERACTIVE RAKHI SECTION -->
+      <section id="rakhi-ceremony" class="content-section ceremony-section">
+        <div class="section-container">
+          <div class="ceremony-card">
+            <div class="ceremony-header">
+              <span class="sub-heading">Sacred Tradition</span>
+              <h2 class="section-title">
+                Virtual Rakhi Tying Ceremony <span class="title-icon">🧵</span>
+              </h2>
+            </div>
+
+            <div class="rakhi-display-box">
+              <div class="rakhi-meaning-text" id="rakhi-message">
+                "A Rakhi isn't just a thread..."
+              </div>
+
+              <div class="interactive-rakhi-container" id="interactive-rakhi">
+                <div class="ceremony-thread thread-left"></div>
+                <div class="ceremony-mandala" id="ceremony-mandala">
+                  <div class="c-petal-outer"></div>
+                  <div class="c-petal-middle"></div>
+                  <div class="c-center-gem">
+                    <span class="gem-sparkle">✨</span>
+                  </div>
+                </div>
+                <div class="ceremony-thread thread-right"></div>
+              </div>
+
+              <div class="rakhi-action-box">
+                <button id="tie-rakhi-btn" class="cta-button gold-cta">
+                  <span class="btn-text">Tie the Rakhi</span>
+                  <span class="btn-icon">🧵</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 7: SECRET SURPRISE UNLOCK -->
+      <section id="secret" class="content-section secret-section">
+        <div class="section-container">
+          <div class="secret-card">
+            <div class="secret-icon-wrap">
+              <span class="lock-emoji" id="secret-lock-icon">🔒</span>
+            </div>
+
+            <h2 class="secret-title">
+              There's One More Surprise... <span class="title-icon">👀</span>
+            </h2>
+            <p class="secret-desc">
+              A hidden gift is locked inside. Only my sister knows how to unlock
+              it!
+            </p>
+
+            <button id="unlock-surprise-btn" class="cta-button maroon-cta">
+              <span class="btn-text">Unlock Surprise</span>
+              <span class="btn-icon">🔐</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 8: GIFT REVEAL (HIDDEN UNTIL UNLOCKED) -->
+      <section
+        id="gift"
+        class="content-section gift-section locked-gift hidden"
+      >
+        <div class="section-container">
+          <div class="gift-header">
+            <span class="sub-heading">Surprise Unlocked!</span>
+            <h2 class="section-title">
+              Your Special Rakhi Gift <span class="title-icon">🎁</span>
+            </h2>
+          </div>
+
+          <div class="gift-box-wrapper">
+            <div class="gift-box" id="3d-gift-box">
+              <!-- Gift Box Lid -->
+              <div class="gift-lid" id="gift-lid">
+                <div class="lid-ribbon"></div>
+                <div class="gift-bow">
+                  <div class="bow-left"></div>
+                  <div class="bow-right"></div>
+                  <div class="bow-center"></div>
+                </div>
+              </div>
+              <!-- Gift Box Base -->
+              <div class="gift-base">
+                <div class="base-ribbon-v"></div>
+                <div class="base-ribbon-h"></div>
+              </div>
+            </div>
+
+            <div class="gift-status-text" id="gift-status-text">
+              Something special is waiting...
+            </div>
+
+            <button id="open-gift-btn" class="cta-button rose-cta">
+              <span class="btn-text">Open Gift</span>
+              <span class="btn-icon">🎁</span>
+            </button>
+
+            <!-- Unlocked Gift Message Card -->
+            <div id="revealed-gift-card" class="revealed-card hidden">
+              <div class="gift-card-inner">
+                <div class="gift-card-sparkle">✨ 💖 ✨</div>
+                <p class="gift-main-message" id="gift-message-text">
+                  Your real gift is the reminder that no matter where life takes
+                  us, I'll always be your brother and I'll always have your
+                  back. ❤️
+                </p>
+                <div class="gift-final-tag">Happy Raksha Bandhan, Sis! 🫶</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 9: FINAL MESSAGE -->
+      <section id="final" class="content-section final-section">
+        <div class="section-container">
+          <div class="final-card">
+            <div class="final-heart-icon">💖</div>
+            <h2 class="final-heading" id="final-heading-text">
+              Forever My Sister. Forever My Family. ❤️
+            </h2>
+            <p class="final-subheading">Happy Raksha Bandhan!</p>
+
+            <div class="final-decor-line">
+              <span>✨</span><span>🌸</span><span>✨</span>
+            </div>
+
+            <div class="final-signature">
+              With lots of love,<br />
+              <strong class="brother-name-text signature-highlight"
+                >Your Brother ❤️</strong
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- PASSWORD MODAL -->
+    <div
+      id="password-modal"
+      class="modal-backdrop hidden"
+      aria-hidden="true"
+      role="dialog"
+      aria-labelledby="modal-title"
+    >
+      <div class="modal-content">
+        <button
+          id="modal-close-btn"
+          class="modal-close"
+          aria-label="Close modal"
+        >
+          &times;
+        </button>
+
+        <div class="modal-header">
+          <div class="modal-icon">🔐</div>
+          <h3 id="modal-title" class="modal-title">Enter Secret Password</h3>
+          <p class="modal-subtitle">
+            Hint: Ask your brother or enter your nickname! 😄
+          </p>
+        </div>
+
+        <form id="password-form" class="modal-form" onsubmit="return false;">
+          <div class="input-group">
+            <input
+              type="password"
+              id="password-input"
+              class="modal-input"
+              placeholder="Type password here..."
+              autocomplete="off"
+              required
+            />
+          </div>
+          <div id="password-error" class="modal-error hidden">
+            Oops! Try again, Sis 😄
+          </div>
+          <button
+            type="submit"
+            id="submit-password-btn"
+            class="cta-button primary-cta full-width"
+          >
+            Unlock Now ✨
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- GALLERY LIGHTBOX MODAL -->
+    <div
+      id="lightbox-modal"
+      class="lightbox-backdrop hidden"
+      aria-hidden="true"
+      role="dialog"
+    >
+      <button
+        id="lightbox-close"
+        class="lightbox-close"
+        aria-label="Close lightbox"
+      >
+        &times;
+      </button>
+      <button
+        id="lightbox-prev"
+        class="lightbox-nav prev"
+        aria-label="Previous image"
+      >
+        &#10094;
+      </button>
+      <button
+        id="lightbox-next"
+        class="lightbox-nav next"
+        aria-label="Next image"
+      >
+        &#10095;
+      </button>
+
+      <div class="lightbox-content">
+        <div class="lightbox-img-wrapper">
+          <img id="lightbox-img" src="" alt="Enlarged gallery view" />
+        </div>
+        <div id="lightbox-caption" class="lightbox-caption"></div>
+        <div id="lightbox-counter" class="lightbox-counter">1 / 6</div>
+      </div>
+    </div>
+
+    <!-- Main JavaScript File -->
+    <script src="script.js"></script>
+  </body>
+</html>
