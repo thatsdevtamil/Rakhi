@@ -7,25 +7,21 @@
 // 1. EASY PERSONALIZATION CONFIGURATION OBJECT
 // --------------------------------------------------------------------------
 const config = {
-  sisterName: "Sister",
-  brotherName: "Your Brother",
-  secretPassword: "sister",
-  introText: `Life wouldn't be the same without you.
+  sisterName: "Golden Sister",
+  brotherName: "Your Diamond Brother",
+  secretPassword: "Golden Sister",
+  introText: `Life wouldn’t be the same without you. You may be my step sister by relation, but to me, you’re simply my sister one of the most special people in my life. I’m truly lucky to have a Golden Sister like you. No matter where life takes us, you’ll always be my Golden Sister, and I’ll always be your Diamond Brother. ❤️Life wouldn't be the same without you.
 You're not just my sister, you're one of the most special people in my life.`,
-  letterHeading: "Dear Sis,",
-  letterBody: `Sometimes I don't say it enough, but I'm really lucky to have you as my sister.
-
-We've had our fights, our jokes, our silly moments and countless memories.
-
-No matter how much we grow up, you'll always be my sister and one of the people I can always count on.
-
-On this Raksha Bandhan, I just want to say...
-
-Thank you for being you.
-
-Happy Raksha Bandhan! ❤️`,
+  letterHeading: "Dear Golden Sister, 💛",
+  letterBody: ` I may not say it often, but I’m truly lucky to have you in my life. 🫂
+  From silly fights 😂 to endless laughs and beautiful memories, every moment with you is special.
+  You’re not just my sister you’re my Golden Sister, and I’ll always be your Diamond Brother. 💎💛
+  
+  No matter where life takes us, our bond will always remain special. ♾️
+  
+  Happy Raksha Bandhan, Golden Sister! 🪢💛`,
   giftMessage:
-    "Your real gift is the reminder that no matter where life takes us, I'll always be your brother and I'll always have your back. ❤️",
+    "Your real gift is knowing that no matter where life takes us, I’ll always be one of your All brothers, and your Diamond Brother 💎, and I’ll always have your back. ❤️♾️",
   finalMessage: "Forever My Sister. Forever My Family. ❤️",
 };
 
